@@ -365,7 +365,7 @@ p { margin: 0 0 1em; }
   position: absolute;
   inset: -10px;
   border: 2px solid var(--accent);
-  border-radius: calc(var(--radius-lg) + 10px);
+  border-radius: 50%;
   opacity: 0.55;
 }
 .portrait img {
@@ -373,7 +373,7 @@ p { margin: 0 0 1em; }
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: var(--radius-lg);
+  border-radius: 50%;
   background: var(--surface-2);
   box-shadow: var(--shadow);
 }
