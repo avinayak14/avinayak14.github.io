@@ -3,7 +3,7 @@ This is serving as my personal website and a blog for me to write about various 
 
 ## Adding a trip
 
-Add a `trip` block to the post's front matter and it shows up on the departures board, the map, and the blog filters:
+Add a `trip` block to the post's front matter and it shows up on the departures board and the map:
 
 ```yaml
 ---
@@ -18,7 +18,6 @@ trip:
   code: NRT
   lat: 35.68
   lon: 139.69
-  kind: trip           # trip, wedding, or bach
   remark: "Typhoon reroute"   # 22 characters or fewer
 ---
 ```

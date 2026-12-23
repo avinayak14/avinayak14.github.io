@@ -1,4 +1,4 @@
-/* Shared by every page: theme, distances, split-flap text, blog filters. */
+/* Shared by every page: theme, distances, split-flap text. */
 (function () {
   var root = document.documentElement;
 
@@ -90,34 +90,5 @@
   if (route) {
     var mi = Site.miles(route.dataset.from, +route.dataset.lat, +route.dataset.lon);
     if (mi) route.querySelector('.route-miles').textContent = mi.toLocaleString('en-US') + ' miles';
-  }
-
-  /* Blog filters, shareable as blog.html#wedding */
-  var filters = document.querySelectorAll('[data-filter]');
-  if (filters.length) {
-    var apply = function (kind) {
-      filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === kind)); });
-      document.querySelectorAll('.year').forEach(function (y) {
-        var any = false;
-        y.querySelectorAll('li').forEach(function (li) {
-          var show = kind === 'all' || li.dataset.kind === kind;
-          li.hidden = !show;
-          any = any || show;
-        });
-        y.hidden = !any;
-      });
-    };
-    var fromHash = function () {
-      var k = location.hash.slice(1);
-      return document.querySelector('[data-filter="' + (/^[a-z]+$/.test(k) ? k : 'all') + '"]') ? k || 'all' : 'all';
-    };
-    filters.forEach(function (b) {
-      b.addEventListener('click', function () {
-        apply(b.dataset.filter);
-        history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter);
-      });
-    });
-    addEventListener('hashchange', function () { apply(fromHash()); });
-    apply(fromHash());
   }
 })();

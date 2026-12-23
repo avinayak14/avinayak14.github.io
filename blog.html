@@ -3,18 +3,10 @@ layout: layout
 title: Blog
 description: Trip reports from weddings, bachelor parties, and an attempt at all 50 states, plus a few essays and poems.
 ---
-{% assign trips = site.posts | where_exp: "p", "p.trip != nil" %}
 <div class="container blog">
   <header class="page-head">
     <h1>Every trip, and a few essays</h1>
     <p>Weddings, bachelor parties, an attempt at all 50 states, and a lot of food.</p>
-    <div class="chips js-only" role="group" aria-label="Filter posts">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="chip" data-filter="wedding" aria-pressed="false">Weddings</button>
-      <button type="button" class="chip" data-filter="bach" aria-pressed="false">Bachelor parties</button>
-      <button type="button" class="chip" data-filter="trip" aria-pressed="false">Just because</button>
-      <button type="button" class="chip" data-filter="writing" aria-pressed="false">Essays and poems</button>
-    </div>
   </header>
 
   {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
@@ -24,7 +16,7 @@ description: Trip reports from weddings, bachelor parties, and an attempt at all
     <ul class="entries">
       {% for post in year.items %}
       {% assign minutes = post.content | strip_html | number_of_words | divided_by: 200 | plus: 1 %}
-      <li data-kind="{{ post.trip.kind | default: 'writing' }}">
+      <li>
         <a href="{{ post.url | relative_url }}">
           <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
           <span class="entry-main">

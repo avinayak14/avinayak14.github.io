@@ -83,7 +83,7 @@ html:not(.js) .js-only { display: none; }
 .section h2 { margin: 0; font-size: clamp(1.75rem, 3.4vw, 2.4rem); }
 .more { font-weight: 500; }
 
-/* ---------- Buttons and chips ---------- */
+/* ---------- Buttons ---------- */
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
@@ -109,14 +109,6 @@ html:not(.js) .js-only { display: none; }
 }
 .icon-btn:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
 
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chip {
-  min-height: 40px; padding: 0.35rem 0.85rem;
-  border: 1.5px solid color-mix(in srgb, var(--text) 26%, transparent); border-radius: 6px;
-  background: none; color: var(--text); font: 500 1rem/1.2 var(--font); cursor: pointer;
-}
-.chip:hover { border-color: currentColor; }
-.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 
 /* ---------- Header ---------- */
 
@@ -303,7 +295,6 @@ html:not(.js) .js-only { display: none; }
 .page-head { padding-block: clamp(2rem, 5vw, 3.75rem) clamp(1.5rem, 3vw, 2.25rem); }
 .page-head h1 { margin-bottom: 0.35em; font-size: clamp(2.3rem, 5.4vw, 3.6rem); letter-spacing: -0.025em; }
 .page-head p { max-width: 38em; margin: 0; color: var(--muted); font-size: 1.2rem; }
-.page-head .chips { margin-top: 1.5rem; }
 
 /* ---------- Blog ---------- */
 
