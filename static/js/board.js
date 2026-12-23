@@ -6,7 +6,7 @@
   var newer = document.getElementById('newer'), older = document.getElementById('older');
   var small = matchMedia('(max-width: 700px)');
   var COLS = [['date', 9], ['from', 3], ['to', 13], ['code', 3], ['mi', 5], ['rem', 22]];
-  var kind = 'all', page = 0, per = small.matches ? 6 : 8, rows = [];
+  var page = 0, per = small.matches ? 6 : 8, rows = [];
 
   trips.forEach(function (t) {
     var h = Site.fromHub(t.lat, t.lon);
@@ -104,13 +104,11 @@
     })();
   }
 
-  function matching() { return trips.filter(function (t) { return kind === 'all' || t.kind === kind; }); }
-
   function render(pick) {
-    var m = matching(), pages = Math.ceil(m.length / per);
+    var pages = Math.ceil(trips.length / per);
     page = Math.max(0, Math.min(page, pages - 1));
     rows.forEach(function (row, i) {
-      var t = row.trip = m[page * per + i], d = i * 55;
+      var t = row.trip = trips[page * per + i], d = i * 55;
       if (t) {
         row.a.href = t.url;
         row.a.removeAttribute('aria-hidden');
@@ -128,32 +126,19 @@
       Site.write(row.cols.mi, mi ? '     '.slice(mi.length) + mi : '', d + 220);
       Site.write(row.cols.rem, t ? t.remark : '', d + 280);
     });
-    trips.forEach(function (t) {
-      var off = m.indexOf(t) < 0;
-      t.route.classList.toggle('off', off);
-      t.pin.classList.toggle('off', off);
-    });
     newer.disabled = page === 0;
     older.disabled = page >= pages - 1;
     status.textContent = 'Page ' + (page + 1) + ' of ' + pages;
     current = current && (current.route.classList.remove('on'), current.pin.classList.remove('on'), null);
-    show(pick || m[page * per]);
+    show(pick || trips[page * per]);
   }
 
-  document.querySelectorAll('[data-kind]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      kind = b.dataset.kind;
-      page = 0;
-      document.querySelectorAll('[data-kind]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      render();
-    });
-  });
   newer.addEventListener('click', function () { page--; render(); });
   older.addEventListener('click', function () { page++; render(); });
   document.getElementById('surprise').addEventListener('click', function () {
-    var m = matching(), t;
-    do { t = m[Math.floor(Math.random() * m.length)]; } while (t === current && m.length > 1);
-    page = Math.floor(m.indexOf(t) / per);
+    var t;
+    do { t = trips[Math.floor(Math.random() * trips.length)]; } while (t === current);
+    page = Math.floor(trips.indexOf(t) / per);
     render(t);
     status.textContent = 'Now boarding: ' + t.title;
     rows.forEach(function (r) { if (r.trip === t) r.a.focus({ preventScroll: true }); });

@@ -1,6 +1,3 @@
-{% assign weddings = trips | where_exp: "p", "p.trip.kind == 'wedding'" %}
-{% assign bachs = trips | where_exp: "p", "p.trip.kind == 'bach'" %}
-{% assign others = trips | where_exp: "p", "p.trip.kind == 'trip'" %}
 <section class="board-wrap container" aria-labelledby="departures">
   <div class="board" id="board">
     <div class="board-top">
@@ -12,15 +9,6 @@
         <div class="js-only"><dt>SFO time</dt><dd><span class="flaps" id="clock">--:--</span></dd></div>
       </dl>
     </div>
-    <div class="board-controls js-only">
-      <div class="chips" role="group" aria-label="Filter trips">
-        <button type="button" class="chip" data-kind="all" aria-pressed="true">All {{ trips.size }}</button>
-        <button type="button" class="chip" data-kind="wedding" aria-pressed="false">Weddings {{ weddings.size }}</button>
-        <button type="button" class="chip" data-kind="bach" aria-pressed="false">Bachelor parties {{ bachs.size }}</button>
-        <button type="button" class="chip" data-kind="trip" aria-pressed="false">Just because {{ others.size }}</button>
-      </div>
-      <button type="button" class="btn btn-sign btn-small" id="surprise">Pick one for me</button>
-    </div>
     <div class="board-cols js-only" aria-hidden="true"><span class="c-date">Departed</span><span class="c-from">From</span><span class="c-to">To</span><span class="c-code">Airport</span><span class="c-mi">Miles</span><span class="c-rem">Remarks</span></div>
     <ul class="board-rows" id="board-rows">
       {% for post in trips %}
@@ -30,10 +18,11 @@
     <div class="board-foot js-only">
       <p id="board-status" aria-live="polite"></p>
       <div class="pager">
+        <button type="button" class="btn btn-sign btn-small" id="surprise">Pick one for me</button>
         <button type="button" class="btn btn-board" id="newer">Newer</button>
         <button type="button" class="btn btn-board" id="older">Older</button>
       </div>
     </div>
   </div>
 </section>
-<script type="application/json" id="trips-data">[{% for post in trips %}{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"date":"{{ post.date | date: '%d %b %y' | upcase }}","day":"{{ post.date | date: '%B %-d, %Y' }}","from":{{ post.trip.from | default: "" | jsonify }},"to":{{ post.trip.to | jsonify }},"region":{{ post.trip.region | jsonify }},"code":{{ post.trip.code | default: "" | jsonify }},"lat":{{ post.trip.lat }},"lon":{{ post.trip.lon }},"kind":"{{ post.trip.kind }}","remark":{{ post.trip.remark | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script type="application/json" id="trips-data">[{% for post in trips %}{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"date":"{{ post.date | date: '%d %b %y' | upcase }}","day":"{{ post.date | date: '%B %-d, %Y' }}","from":{{ post.trip.from | default: "" | jsonify }},"to":{{ post.trip.to | jsonify }},"region":{{ post.trip.region | jsonify }},"code":{{ post.trip.code | default: "" | jsonify }},"lat":{{ post.trip.lat }},"lon":{{ post.trip.lon }},"remark":{{ post.trip.remark | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
