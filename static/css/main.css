@@ -145,7 +145,7 @@ html:not(.js) .js-only { display: none; }
 .hero-inner { position: relative; }
 .hero-copy { position: relative; z-index: 2; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 6vw, 5.5rem); }
 .hero-photo { width: 104px; height: 104px; margin-bottom: 1.5rem; clip-path: circle(49.2%); object-fit: cover; }
-.hero h1 { max-width: 15.5em; margin-bottom: 0.55em; font-size: clamp(2.15rem, 4vw, 3.15rem); line-height: 1.08; letter-spacing: -0.022em; }
+.hero h1 { max-width: 15.5em; margin-bottom: 0.3em; font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -0.03em; }
 .hero-lead { max-width: 33em; margin-bottom: 1.75rem; color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
@@ -154,7 +154,7 @@ html:not(.js) .js-only { display: none; }
 .map figcaption { color: var(--muted); font-size: 1rem; }
 
 @media (min-width: 960px) {
-  .hero-copy { width: 45.5%; min-height: 560px; }
+  .hero-copy { width: 45.5%; min-height: 600px; display: flex; flex-direction: column; justify-content: center; }
   .hero h1 { max-width: none; }
   .hero-lead { max-width: 90%; }
   .map { position: absolute; z-index: 1; right: -150px; bottom: -34px; width: 70%; }
@@ -267,7 +267,7 @@ html:not(.js) .js-only { display: none; }
 .board-foot p { margin: 0; color: var(--board-muted); font-size: 1rem; }
 .pager { display: flex; gap: 0.4rem; }
 
-/* ---------- Home: weekdays strip and picks ---------- */
+/* ---------- Home: work strip and picks ---------- */
 
 .itinerary { display: flex; list-style: none; filter: drop-shadow(0 1px 0 var(--line)); }
 .itinerary li { flex: 1; min-width: 0; }
