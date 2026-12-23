@@ -8,15 +8,21 @@
   var COLS = [['date', 9], ['from', 3], ['to', 13], ['code', 3], ['mi', 5], ['rem', 22]];
   var page = 0, per = small.matches ? 6 : 8, rows = [];
 
+  trips.sort(function (a, b) { return a.iso < b.iso ? 1 : -1; });
+
+  /* Same projection the map dots were drawn with: straight lines from SFO,
+     with distance compressed so nearby trips stay legible. */
+  function project(lat, lon) {
+    var h = Site.fromHub(lat, lon), r = 500 * Math.pow(h.miles / 9600, 0.6);
+    return { x: r * Math.sin(h.bearing), y: -r * Math.cos(h.bearing) };
+  }
   trips.forEach(function (t) {
-    var h = Site.fromHub(t.lat, t.lon);
+    var p = project(t.lat, t.lon), a = Site.AIRPORTS[t.from];
+    /* Bay Area trips start at the hub; a connecting leg starts where it began. */
+    var o = a && !/^(SFO|SJC|OAK)$/.test(t.from) ? project(a[0], a[1]) : { x: 0, y: 0 };
     t.miles = Site.miles(t.from, t.lat, t.lon);
-    /* Same projection the map dots were drawn with: straight lines from SFO,
-       with distance compressed so nearby trips stay legible. */
-    var r = 500 * Math.pow(h.miles / 9600, 0.6);
-    t.x = r * Math.sin(h.bearing);
-    t.y = -r * Math.cos(h.bearing);
-    t.deg = h.bearing * 180 / Math.PI;
+    t.x = p.x; t.y = p.y; t.x0 = o.x; t.y0 = o.y;
+    t.deg = Math.atan2(t.x - t.x0, t.y0 - t.y) * 180 / Math.PI;
   });
 
   /* ---------- Map ---------- */
@@ -32,8 +38,8 @@
   }
   trips.forEach(function (t, i) {
     t.route = svg('g', { 'class': 'route-g' }, routes);
-    var len = Math.hypot(t.x, t.y);
-    var line = svg('line', { x2: t.x.toFixed(1), y2: t.y.toFixed(1), 'class': 'route-l' }, t.route);
+    var len = Math.hypot(t.x - t.x0, t.y - t.y0);
+    var line = svg('line', { x1: t.x0.toFixed(1), y1: t.y0.toFixed(1), x2: t.x.toFixed(1), y2: t.y.toFixed(1), 'class': 'route-l' }, t.route);
     line.style.setProperty('--len', len.toFixed(0));
     line.style.animationDelay = (300 + (trips.length - i) * 45) + 'ms';
   });
@@ -42,7 +48,7 @@
     svg('circle', { r: 14, 'class': 'pin-hit' }, t.pin);
     svg('circle', { r: 5.5, 'class': 'pin-dot' }, t.pin);
     t.pin.addEventListener('pointerenter', function () { show(t); });
-    t.pin.addEventListener('click', function () { location.href = t.url; });
+    if (t.url) t.pin.addEventListener('click', function () { location.href = t.url; });
   });
 
   function show(t) {
@@ -53,7 +59,7 @@
     t.pin.classList.add('on');
     routes.appendChild(t.route);
     routes.appendChild(t.pin);
-    label.href = t.url;
+    if (t.url) label.href = t.url; else label.removeAttribute('href');
     label.textContent = '';
     var b = document.createElement('strong');
     b.textContent = t.to;
@@ -64,7 +70,7 @@
     label.classList.toggle('below', t.y < -400);
     rows.forEach(function (r) { r.a.classList.toggle('on', r.trip === t); });
     if (flight) flight.cancel();
-    var at = function (f) { return 'translate(' + t.x * f + 'px,' + t.y * f + 'px) rotate(' + t.deg + 'deg) scale(1.25) translate(-12px,-12px)'; };
+    var at = function (f) { return 'translate(' + (t.x0 + (t.x - t.x0) * f) + 'px,' + (t.y0 + (t.y - t.y0) * f) + 'px) rotate(' + t.deg + 'deg) scale(1.25) translate(-12px,-12px)'; };
     plane.style.transform = at(0.55);
     if (!Site.calm) flight = plane.animate([{ transform: at(0.04), opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: at(0.55), opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
@@ -110,9 +116,16 @@
     rows.forEach(function (row, i) {
       var t = row.trip = trips[page * per + i], d = i * 55;
       if (t) {
-        row.a.href = t.url;
         row.a.removeAttribute('aria-hidden');
-        row.a.setAttribute('aria-label', t.title + ': ' + t.to + ', ' + t.region + ', ' + t.day + '. ' + t.remark);
+        if (t.url) {
+          row.a.href = t.url;
+          row.a.removeAttribute('role');
+          row.a.setAttribute('aria-label', t.title + ': ' + t.to + ', ' + t.region + ', ' + t.day + '. ' + t.remark);
+        } else {
+          row.a.removeAttribute('href');
+          row.a.setAttribute('role', 'img');
+          row.a.setAttribute('aria-label', t.to + ', ' + t.region + ', ' + t.day);
+        }
       } else {
         row.a.removeAttribute('href');
         row.a.removeAttribute('aria-label');
@@ -137,7 +150,7 @@
   older.addEventListener('click', function () { page++; render(); });
   document.getElementById('surprise').addEventListener('click', function () {
     var t;
-    do { t = trips[Math.floor(Math.random() * trips.length)]; } while (t === current);
+    do { t = trips[Math.floor(Math.random() * trips.length)]; } while (t === current || !t.url);
     page = Math.floor(trips.indexOf(t) / per);
     render(t);
     status.textContent = 'Now boarding: ' + t.title;

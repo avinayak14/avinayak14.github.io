@@ -1,0 +1,16 @@
+# Trips that show on the departures board without a post: no remark, no link.
+# Once a trip has a post, delete it here and add a trip block to the post.
+- date: 2026-10-30
+  from: MIA
+  to: Medellín
+  region: Colombia
+  code: MDE
+  lat: 6.24
+  lon: -75.58
+- date: 2026-10-29
+  from: SFO
+  to: Miami
+  region: Florida
+  code: MIA
+  lat: 25.77
+  lon: -80.19

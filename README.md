@@ -24,5 +24,6 @@ trip:
 ```
 
 - Add `quote: "..."` to feature a post on the home page (the newest three are used).
+- To list a trip that has no post, add it to `_data/plain_trips.yml`.
 - Posts without a `trip` block are listed under essays and poems.
 - The state and country counters live in `_data/goals.yml`, and jobs live in `_data/work.yml`.
