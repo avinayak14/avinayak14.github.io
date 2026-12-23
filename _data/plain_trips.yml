@@ -1,5 +1,23 @@
-# Trips that show on the departures board without a post: no remark, no link.
+# Trips that show on the departures board without a post, so there's no link.
+# A remark is optional (22 characters or fewer). For a stretch of time instead of
+# one flight, set board_date (9 characters or fewer) and day; date still sets the order.
 # Once a trip has a post, delete it here and add a trip block to the post.
+- date: 2026-11-22
+  from: ORD
+  to: New York
+  region: New York
+  code: EWR
+  lat: 40.71
+  lon: -74.01
+  remark: Work and vibes
+- date: 2026-11-16
+  from: SFO
+  to: Chicago
+  region: Illinois
+  code: ORD
+  lat: 41.88
+  lon: -87.63
+  remark: SC26 conference
 - date: 2026-10-30
   from: MIA
   to: Medellín
@@ -14,3 +32,13 @@
   code: MIA
   lat: 25.77
   lon: -80.19
+- date: 2026-07-31
+  board_date: JUN-JUL26
+  day: June and July 2026
+  from: SFO
+  to: New York
+  region: New York
+  code: NYC
+  lat: 40.71
+  lon: -74.01
+  remark: Half the summer here

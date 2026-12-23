@@ -124,7 +124,7 @@
         } else {
           row.a.removeAttribute('href');
           row.a.setAttribute('role', 'img');
-          row.a.setAttribute('aria-label', t.to + ', ' + t.region + ', ' + t.day);
+          row.a.setAttribute('aria-label', t.to + ', ' + t.region + ', ' + t.day + (t.remark ? '. ' + t.remark : ''));
         }
       } else {
         row.a.removeAttribute('href');

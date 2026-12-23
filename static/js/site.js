@@ -5,7 +5,7 @@
   var Site = window.Site = {
     calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
     HUB: { lat: 37.62, lon: -122.38 },
-    AIRPORTS: { SFO: [37.62, -122.38], SJC: [37.36, -121.93], OAK: [37.72, -122.22], MIA: [25.79, -80.29] },
+    AIRPORTS: { SFO: [37.62, -122.38], SJC: [37.36, -121.93], OAK: [37.72, -122.22], MIA: [25.79, -80.29], ORD: [41.98, -87.9] },
     rad: function (d) { return d * Math.PI / 180; },
 
     /* Distance in miles and compass bearing from SFO. */
