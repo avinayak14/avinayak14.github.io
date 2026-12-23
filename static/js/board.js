@@ -10,6 +10,10 @@
 
   trips.sort(function (a, b) { return a.iso < b.iso ? 1 : -1; });
 
+  /* A trip that hasn't left yet says so, until the day it does. */
+  var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  trips.forEach(function (t) { if (!t.remark && t.iso > today) t.remark = 'Upcoming'; });
+
   /* Same projection the map dots were drawn with: straight lines from SFO,
      with distance compressed so nearby trips stay legible. */
   function project(lat, lon) {

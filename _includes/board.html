@@ -9,7 +9,7 @@
         <div class="js-only"><dt>SFO time</dt><dd><span class="flaps" id="clock">--:--</span></dd></div>
       </dl>
     </div>
-    <div class="board-cols js-only" aria-hidden="true"><span class="c-date">Departed</span><span class="c-from">From</span><span class="c-to">To</span><span class="c-code">Airport</span><span class="c-mi">Miles</span><span class="c-rem">Remarks</span></div>
+    <div class="board-cols js-only" aria-hidden="true"><span class="c-date">Date</span><span class="c-from">From</span><span class="c-to">To</span><span class="c-code">Airport</span><span class="c-mi">Miles</span><span class="c-rem">Remarks</span></div>
     <ul class="board-rows" id="board-rows">
       {% for t in site.data.plain_trips %}
       <li><span class="row-plain"><span>{% if t.day %}{{ t.day }}{% else %}{{ t.date | date: "%b %-d, %Y" }}{% endif %}</span> <strong>{{ t.to }}</strong> <span>{{ t.remark }}</span></span></li>

@@ -2,6 +2,13 @@
 # A remark is optional (22 characters or fewer). For a stretch of time instead of
 # one flight, set board_date (9 characters or fewer) and day; date still sets the order.
 # Once a trip has a post, delete it here and add a trip block to the post.
+- date: 2026-12-24
+  from: SFO
+  to: Baroda
+  region: India
+  code: BDQ
+  lat: 22.31
+  lon: 73.18
 - date: 2026-11-22
   from: ORD
   to: New York
