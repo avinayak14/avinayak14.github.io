@@ -23,4 +23,4 @@ trip:
 
 - Add `quote: "..."` to feature a post on the home page (the newest three are used).
 - Posts without a `trip` block are listed under essays and poems.
-- The states counter lives in `_data/goals.yml`, and jobs live in `_data/work.yml`.
+- The state and country counters live in `_data/goals.yml`, and jobs live in `_data/work.yml`.

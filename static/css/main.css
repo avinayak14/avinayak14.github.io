@@ -211,9 +211,9 @@ html:not(.js) .js-only { display: none; }
 .board h2 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
 .sign { width: 42px; height: 42px; }
 .sign .plane { transform: rotate(45deg); }
-.board-stats { display: flex; gap: 1.5rem; margin: 0; }
-.board-stats div { display: flex; align-items: center; gap: 0.6rem; }
-.board-stats dt { color: var(--board-muted); font-size: 1rem; white-space: nowrap; }
+.board-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 1.6rem; margin: 0; }
+.board-stats div { display: grid; gap: 0.2rem; }
+.board-stats dt { color: var(--board-muted); font-size: 1rem; line-height: 1.3; white-space: nowrap; }
 .board-stats dd { margin: 0; }
 .board-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-block: 1.1rem 1.25rem; }
 .board .chip { border-color: #4a4a74; color: var(--flap-ink); }
@@ -252,9 +252,7 @@ html:not(.js) .js-only { display: none; }
 @media (max-width: 960px) { .c-code, .c-mi { display: none !important; } }
 @media (max-width: 700px) {
   .board-cols { display: none; }
-  .board-stats { gap: 1.1rem; }
-  .board-stats div { gap: 0.45rem; }
-  .board-stats .flaps { --w: 16px; --cell-h: 25px; --cell-f: 14px; }
+  .board-stats { display: grid; grid-template-columns: repeat(2, max-content); gap: 0.75rem 2.5rem; }
   .ring-labels { display: none; }
   .hero-photo { width: 84px; height: 84px; margin-bottom: 1.1rem; }
   .row { flex-wrap: wrap; gap: 3px var(--gap); padding-block: 9px; border-top: 1px solid var(--board-edge); }

@@ -6,7 +6,9 @@
     <div class="board-top">
       <h2 id="departures"><span class="sign">{% include plane.html size=22 %}</span> Departures</h2>
       <dl class="board-stats">
-        <div><dt>States</dt><dd><span class="flaps" data-flaps>{{ site.data.goals.states_visited }}/{{ site.data.goals.states_total }}</span></dd></div>
+        {% for goal in site.data.goals %}
+        <div><dt>{{ goal.label }}</dt><dd><span class="flaps" data-flaps>{{ goal.visited }}/{{ goal.total }}</span></dd></div>
+        {% endfor %}
         <div class="js-only"><dt>SFO time</dt><dd><span class="flaps" id="clock">--:--</span></dd></div>
       </dl>
     </div>

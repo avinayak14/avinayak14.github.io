@@ -1,3 +1,10 @@
-# The counter on the departures board. Update after each new state.
-states_visited: 45
-states_total: 50
+# The counters on the departures board. Update "visited" after each new one.
+- label: U.S. states
+  visited: 47
+  total: 50
+- label: Countries
+  visited: 28
+  total: 30
+- label: India states
+  visited: 9
+  total: 28
