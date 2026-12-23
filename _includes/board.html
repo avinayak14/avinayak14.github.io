@@ -21,10 +21,10 @@
       </div>
       <button type="button" class="btn btn-sign btn-small" id="surprise">Pick one for me</button>
     </div>
-    <div class="board-cols js-only" aria-hidden="true"><span class="c-date">Date</span><span class="c-to">To</span><span class="c-code">Airport</span><span class="c-mi">Miles</span><span class="c-rem">Remarks</span></div>
+    <div class="board-cols js-only" aria-hidden="true"><span class="c-date">Departed</span><span class="c-from">From</span><span class="c-to">To</span><span class="c-code">Airport</span><span class="c-mi">Miles</span><span class="c-rem">Remarks</span></div>
     <ul class="board-rows" id="board-rows">
       {% for post in trips %}
-      <li><a class="row-plain" href="{{ post.url | relative_url }}"><span>{{ post.date | date: "%b %Y" }}</span> <strong>{{ post.trip.to }}</strong> <span>{{ post.trip.remark }}</span></a></li>
+      <li><a class="row-plain" href="{{ post.url | relative_url }}"><span>{{ post.date | date: "%b %-d, %Y" }}</span> <strong>{{ post.trip.to }}</strong> <span>{{ post.trip.remark }}</span></a></li>
       {% endfor %}
     </ul>
     <div class="board-foot js-only">
@@ -36,4 +36,4 @@
     </div>
   </div>
 </section>
-<script type="application/json" id="trips-data">[{% for post in trips %}{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"date":"{{ post.date | date: '%b %y' | upcase }}","month":"{{ post.date | date: '%B %Y' }}","to":{{ post.trip.to | jsonify }},"region":{{ post.trip.region | jsonify }},"code":{{ post.trip.code | default: "" | jsonify }},"lat":{{ post.trip.lat }},"lon":{{ post.trip.lon }},"kind":"{{ post.trip.kind }}","remark":{{ post.trip.remark | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script type="application/json" id="trips-data">[{% for post in trips %}{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"date":"{{ post.date | date: '%d %b %y' | upcase }}","day":"{{ post.date | date: '%B %-d, %Y' }}","from":{{ post.trip.from | default: "" | jsonify }},"to":{{ post.trip.to | jsonify }},"region":{{ post.trip.region | jsonify }},"code":{{ post.trip.code | default: "" | jsonify }},"lat":{{ post.trip.lat }},"lon":{{ post.trip.lon }},"kind":"{{ post.trip.kind }}","remark":{{ post.trip.remark | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>

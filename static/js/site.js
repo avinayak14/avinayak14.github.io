@@ -5,6 +5,7 @@
   var Site = window.Site = {
     calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
     HUB: { lat: 37.62, lon: -122.38 },
+    AIRPORTS: { SFO: [37.62, -122.38], SJC: [37.36, -121.93], OAK: [37.72, -122.22] },
     rad: function (d) { return d * Math.PI / 180; },
 
     /* Distance in miles and compass bearing from SFO. */
@@ -16,6 +17,14 @@
         bearing: Math.atan2(Math.sin(b) * Math.cos(a),
           Math.cos(a0) * Math.sin(a) - Math.sin(a0) * Math.cos(a) * Math.cos(b))
       };
+    },
+
+    /* Miles from the airport a trip left from, or null if it wasn't a flight. */
+    miles: function (from, lat, lon) {
+      var o = Site.AIRPORTS[from];
+      if (!o) return null;
+      var a = Site.rad(o[0]), b = Site.rad(lat), dl = Site.rad(lon - o[1]);
+      return Math.round(Math.acos(Math.min(1, Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(dl))) * 3958.8);
     },
 
     /* Split-flap cells. Each <i> cycles through a few letters, then lands. */
@@ -76,11 +85,11 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  /* Post header: miles from SFO */
+  /* Post header: miles flown */
   var route = document.querySelector('.route');
   if (route) {
-    var mi = Math.round(Site.fromHub(+route.dataset.lat, +route.dataset.lon).miles);
-    route.querySelector('.route-miles').textContent = mi.toLocaleString('en-US') + ' miles';
+    var mi = Site.miles(route.dataset.from, +route.dataset.lat, +route.dataset.lon);
+    if (mi) route.querySelector('.route-miles').textContent = mi.toLocaleString('en-US') + ' miles';
   }
 
   /* Blog filters, shareable as blog.html#wedding */

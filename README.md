@@ -9,11 +9,13 @@ Add a `trip` block to the post's front matter and it shows up on the departures 
 ---
 layout: post
 title: Japan Trip
+date: 2024-08-25       # the day you left, not the day you posted
 tags: [Trip]
 trip:
   to: Tokyo            # 13 characters or fewer
   region: Japan
-  code: NRT            # airport code, leave out if you didn't fly
+  from: SFO            # SFO, SJC, or OAK; leave out from and code if you didn't fly
+  code: NRT
   lat: 35.68
   lon: 139.69
   kind: trip           # trip, wedding, or bach

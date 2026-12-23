@@ -5,12 +5,12 @@
   var status = document.getElementById('board-status');
   var newer = document.getElementById('newer'), older = document.getElementById('older');
   var small = matchMedia('(max-width: 700px)');
-  var COLS = [['date', 6], ['to', 13], ['code', 3], ['mi', 5], ['rem', 22]];
+  var COLS = [['date', 9], ['from', 3], ['to', 13], ['code', 3], ['mi', 5], ['rem', 22]];
   var kind = 'all', page = 0, per = small.matches ? 6 : 8, rows = [];
 
   trips.forEach(function (t) {
     var h = Site.fromHub(t.lat, t.lon);
-    t.miles = Math.round(h.miles);
+    t.miles = Site.miles(t.from, t.lat, t.lon);
     /* Same projection the map dots were drawn with: straight lines from SFO,
        with distance compressed so nearby trips stay legible. */
     var r = 500 * Math.pow(h.miles / 9600, 0.6);
@@ -57,7 +57,7 @@
     label.textContent = '';
     var b = document.createElement('strong');
     b.textContent = t.to;
-    label.append(b, t.miles.toLocaleString('en-US') + ' mi');
+    label.append(b, t.miles ? t.miles.toLocaleString('en-US') + ' mi' : 'by car');
     label.style.left = ((t.x + 510) / 1020 * 100) + '%';
     label.style.top = ((t.y + 510) / 730 * 100) + '%';
     label.classList.toggle('flip', t.x > 180);
@@ -114,15 +114,16 @@
       if (t) {
         row.a.href = t.url;
         row.a.removeAttribute('aria-hidden');
-        row.a.setAttribute('aria-label', t.title + ': ' + t.to + ', ' + t.region + ', ' + t.month + '. ' + t.remark);
+        row.a.setAttribute('aria-label', t.title + ': ' + t.to + ', ' + t.region + ', ' + t.day + '. ' + t.remark);
       } else {
         row.a.removeAttribute('href');
         row.a.removeAttribute('aria-label');
         row.a.setAttribute('aria-hidden', 'true');
       }
-      var mi = t ? t.miles.toLocaleString('en-US') : '';
+      var mi = t && t.miles ? t.miles.toLocaleString('en-US') : '';
       Site.write(row.cols.date, t ? t.date : '', d);
-      Site.write(row.cols.to, t ? t.to : '', d + 60);
+      Site.write(row.cols.from, t ? t.from : '', d + 40);
+      Site.write(row.cols.to, t ? t.to : '', d + 80);
       Site.write(row.cols.code, t ? t.code : '', d + 180);
       Site.write(row.cols.mi, mi ? '     '.slice(mi.length) + mi : '', d + 220);
       Site.write(row.cols.rem, t ? t.remark : '', d + 280);

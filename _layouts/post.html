@@ -7,14 +7,15 @@ layout: layout
     <a class="back-link" href="{{ '/blog.html' | relative_url }}">All posts</a>
     <h1>{{ page.title }}</h1>
     <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.trip.from %}Left {% endif %}{{ page.date | date: "%B %-d, %Y" }}</time>
       <span>{{ minutes }} min read</span>
     </p>
   </header>
   {% if page.trip %}
-  <div class="route" data-lat="{{ page.trip.lat }}" data-lon="{{ page.trip.lon }}">
-    <div class="route-end"><strong>SFO</strong><span>San Francisco</span></div>
-    <div class="route-line"><span class="route-plane">{% include plane.html size=24 %}</span><span class="route-miles"></span></div>
+  {% case page.trip.from %}{% when "SJC" %}{% assign origin = "San Jose" %}{% when "OAK" %}{% assign origin = "Oakland" %}{% when "SFO" %}{% assign origin = "San Francisco" %}{% else %}{% assign origin = "Bay Area" %}{% endcase %}
+  <div class="route" data-from="{{ page.trip.from }}" data-lat="{{ page.trip.lat }}" data-lon="{{ page.trip.lon }}">
+    <div class="route-end"><strong>{{ page.trip.from | default: "Home" }}</strong><span>{{ origin }}</span></div>
+    <div class="route-line">{% if page.trip.from %}<span class="route-plane">{% include plane.html size=24 %}</span>{% endif %}<span class="route-miles"></span></div>
     <div class="route-end"><strong>{{ page.trip.code | default: page.trip.to }}</strong><span>{% if page.trip.code %}{{ page.trip.to }}, {% endif %}{{ page.trip.region }}</span></div>
     <p class="route-remark">{{ page.trip.remark }}</p>
   </div>
