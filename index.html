@@ -1,34 +1,55 @@
 ---
 layout: home
 ---
-
+{% assign trips = site.posts | where_exp: "p", "p.trip != nil" %}
 <section class="hero">
-  <div class="container hero-grid">
+  <div class="container hero-inner">
     <div class="hero-copy">
-      <h1>Hi! I'm <span class="accent">{{ site.author }}</span> <span class="wave" aria-hidden="true">👋</span></h1>
-      <p class="hero-lead">I've spent over a decade working in product management, engineering, and strategy across several enterprises. My passions & interests include angel investing, poker, economics/finance, history, music (guitar & vocals), and health/fitness!</p>
-
-      {% include social.html %}
+      <img class="hero-photo" src="{{ '/static/img/avi-480.jpg' | relative_url }}" alt="Avi, smiling, in front of a teal background" width="104" height="104">
+      <h1>Hi, I'm Avi. Weekdays, I help companies use AI. Weekends, I'm usually at a wedding.</h1>
+      <p class="hero-lead">I've spent over a decade in product, engineering, and strategy, including at Microsoft, Meta, and Pinterest. I also angel invest, play poker, and sing at the occasional sangeet.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/vitae.html' | relative_url }}">See my work</a>
+        <a class="btn btn-line" href="mailto:{{ site.email }}">Email me</a>
+      </div>
     </div>
-    <div class="portrait">
-      <img src="{{ '/static/img/' | append: site.avatar | relative_url }}" alt="Avi's Profile Picture" width="360" height="360">
-    </div>
+    {% include map.html %}
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="container">
-    <div class="cta">
-      <div>
-        <h2>Let's work together</h2>
-        <p>Open to engineering and product leadership, advising, and angel investing. Reach out anytime.</p>
-      </div>
-      <div class="cta-buttons">
-        <a href="{{ '/vitae.html' | relative_url }}" class="btn btn-light">Experience</a>
-        <a href="{{ '/projects.html' | relative_url }}" class="btn btn-outline-light">Projects</a>
-        <a href="{{ '/blog.html' | relative_url }}" class="btn btn-outline-light">Blog</a>
-        <a href="mailto:{{ site.email }}" class="btn btn-outline-light">Get in touch</a>
-      </div>
-    </div>
+{% include board.html %}
+
+<section class="section container" aria-labelledby="weekdays">
+  <div class="section-head">
+    <h2 id="weekdays">Weekdays</h2>
+    <a class="more" href="{{ '/vitae.html' | relative_url }}">All of my work</a>
+  </div>
+  <ol class="itinerary">
+    {% for job in site.data.work %}
+    <li>
+      <a href="{{ '/vitae.html' | relative_url }}#{{ job.id }}">
+        <span class="leg-dates">{{ job.from }} to {{ job.to | downcase }}</span>
+        <strong>{{ job.company }}</strong>
+        <span class="leg-area">{{ job.area }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% assign picks = site.posts | where_exp: "p", "p.quote != nil" %}
+<section class="section container" aria-labelledby="start-here">
+  <div class="section-head">
+    <h2 id="start-here">Three trips to start with</h2>
+    <a class="more" href="{{ '/blog.html' | relative_url }}">Every post</a>
+  </div>
+  <div class="picks">
+    {% for post in picks limit:3 %}
+    <a class="pick" href="{{ post.url | relative_url }}">
+      <blockquote>{{ post.quote }}</blockquote>
+      <span class="pick-title">{{ post.title }}</span>
+      <span class="pick-meta">{{ post.trip.to }}, {{ post.date | date: "%B %Y" }}</span>
+    </a>
+    {% endfor %}
   </div>
 </section>

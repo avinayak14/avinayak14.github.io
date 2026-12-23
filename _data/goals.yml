@@ -1,0 +1,3 @@
+# The counter on the departures board. Update after each new state.
+states_visited: 45
+states_total: 50

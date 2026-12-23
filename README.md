@@ -1,2 +1,26 @@
 # Personal Website/Blog
 This is serving as my personal website and a blog for me to write about various topics. For the markup theme, credits to Jekyll and Sustain (https://github.com/jekyller/sustain).
+
+## Adding a trip
+
+Add a `trip` block to the post's front matter and it shows up on the departures board, the map, and the blog filters:
+
+```yaml
+---
+layout: post
+title: Japan Trip
+tags: [Trip]
+trip:
+  to: Tokyo            # 13 characters or fewer
+  region: Japan
+  code: NRT            # airport code, leave out if you didn't fly
+  lat: 35.68
+  lon: 139.69
+  kind: trip           # trip, wedding, or bach
+  remark: "Typhoon reroute"   # 22 characters or fewer
+---
+```
+
+- Add `quote: "..."` to feature a post on the home page (the newest three are used).
+- Posts without a `trip` block are listed under essays and poems.
+- The states counter lives in `_data/goals.yml`, and jobs live in `_data/work.yml`.

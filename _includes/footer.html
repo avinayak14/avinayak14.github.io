@@ -1,24 +1,16 @@
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-brand">
-      <p class="footer-name">{{ site.author }}</p>
-      <p class="footer-note">{{ site.description }}</p>
+    <div>
+      <h2>Say hello</h2>
+      <p>I'm open to engineering and product leadership, advising, and angel investing. Reach out anytime.</p>
     </div>
-    <nav class="footer-col" aria-label="Footer">
-      <p class="footer-heading">Site</p>
-      <a href="{{ '/' | relative_url }}">Home</a>
-      <a href="{{ '/blog.html' | relative_url }}">Blog</a>
-      <a href="{{ '/projects.html' | relative_url }}">Projects</a>
-      <a href="{{ '/vitae.html' | relative_url }}">Experience</a>
-    </nav>
-    <div class="footer-col">
-      <p class="footer-heading">Elsewhere</p>
-      {% if site.linkedin %}<a class="social-link" href="https://linkedin.com/in/{{ site.linkedin }}" target="_blank" rel="noopener"><span class="social-logo logo-linkedin">{% include icon.html name="linkedin" size=14 %}</span>LinkedIn</a>{% endif %}
-      {% if site.twitter %}<a class="social-link" href="https://x.com/{{ site.twitter }}" target="_blank" rel="noopener"><span class="social-logo logo-x">{% include icon.html name="x" size=13 %}</span>X (Twitter)</a>{% endif %}
-      {% if site.email %}<a class="social-link" href="mailto:{{ site.email }}"><span class="social-logo logo-mail">{% include icon.html name="mail" size=14 %}</span>Email</a>{% endif %}
+    <div class="footer-links">
+      <a class="btn btn-sign" href="mailto:{{ site.email }}">{% include icon.html name="mail" size=17 %} Email me</a>
+      {% if site.linkedin %}<a class="btn btn-line" href="https://linkedin.com/in/{{ site.linkedin }}" target="_blank" rel="noopener">{% include icon.html name="linkedin" size=16 %} LinkedIn</a>{% endif %}
+      {% if site.twitter %}<a class="btn btn-line" href="https://x.com/{{ site.twitter }}" target="_blank" rel="noopener">{% include icon.html name="x" size=15 %} X</a>{% endif %}
     </div>
   </div>
   <div class="container footer-base">
-    <p>© {{ site.time | date: '%Y' }} {{ site.author }}. Built with <span class="heart" aria-label="love">♥</span> using <a href="http://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a> and <a href="http://www.github.com/jekyller/sustain" target="_blank" rel="noopener">Sustain</a></p>
+    <p>© {{ site.time | date: '%Y' }} {{ site.author }}. Built with <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a>, originally from the <a href="https://github.com/jekyller/sustain" target="_blank" rel="noopener">Sustain</a> theme.</p>
   </div>
 </footer>

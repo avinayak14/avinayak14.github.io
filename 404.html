@@ -1,16 +1,14 @@
 ---
 layout: layout
-title: Page Not Found
+title: Page not found
 ---
 
-<div class="page-not-found">
-  <div class="container">
-    <p class="big-404">404</p>
-    <h1>Oops! Page Not Found</h1>
-    <p>The page you're looking for doesn't exist or has been moved.</p>
-    <div class="actions">
-      <a href="{{ '/' | relative_url }}" class="btn btn-primary">Go Home</a>
-      <a href="{{ '/blog.html' | relative_url }}" class="btn btn-ghost">Read Blog</a>
-    </div>
+<div class="container lost">
+  <p class="flaps flaps-big" data-flaps>Cancelled</p>
+  <h1>There's no page at this gate</h1>
+  <p>It may have moved, or the link may be wrong. These are both still running:</p>
+  <div class="hero-actions">
+    <a href="{{ '/' | relative_url }}" class="btn btn-primary">Go home</a>
+    <a href="{{ '/blog.html' | relative_url }}" class="btn btn-line">Read the blog</a>
   </div>
 </div>

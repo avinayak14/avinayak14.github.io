@@ -1,65 +1,34 @@
-<section id="vitae">
-  <div class="container">
-    <header class="page-head">
-      <p class="eyebrow">Experience</p>
-      <h1>Professional Experience</h1>
-    </header>
+<div class="container work">
+  <header class="page-head">
+    <h1>Work</h1>
+    <p>Over a decade in product, engineering, and strategy. Since 2018 that has meant machine learning at Pinterest, Meta, and Microsoft, and now helping companies adopt AI.</p>
+  </header>
 
-    <ol class="timeline">
-      <li class="timeline-item">
-        <div class="timeline-top">
-          <h3>Consulting</h3>
-          <span class="timeline-date">2025-present</span>
-        </div>
-        <p class="timeline-role">AI Enablement</p>
-        <p>Helping companies adopt AI across their products and operations, from identifying high-value use cases to putting them into production.</p>
-      </li>
-      <li class="timeline-item">
-        <div class="timeline-top">
-          <h3><a href="https://www.microsoft.com/en-us/" target="_blank" rel="noopener">Microsoft</a></h3>
-          <span class="timeline-date">2022-2024</span>
-        </div>
-        <p class="timeline-role">Azure AIOps</p>
-        <p>AI and machine learning for intelligent cloud operations: predictive monitoring, anomaly detection, and automated remediation for Azure.</p>
-      </li>
-      <li class="timeline-item">
-        <div class="timeline-top">
-          <h3><a href="https://www.metacareers.com/" target="_blank" rel="noopener">Meta</a></h3>
-          <span class="timeline-date">2020-2022</span>
-        </div>
-        <p class="timeline-role">FB Application Integrity</p>
-        <p>Machine learning and data infrastructure to detect inauthentic behavior and enforce policy across Facebook's apps.</p>
-      </li>
-      <li class="timeline-item">
-        <div class="timeline-top">
-          <h3><a href="https://careers.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></h3>
-          <span class="timeline-date">2018-2020</span>
-        </div>
-        <p class="timeline-role">Search Quality & Ranking ML</p>
-        <p>Machine learning for search ranking and relevance across Pinterest's discovery engine.</p>
-      </li>
-    </ol>
+  <ol class="passes">
+    {% for job in site.data.work %}
+    <li class="pass" id="{{ job.id }}">
+      <div class="pass-main">
+        <h2>{% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}</h2>
+        <p class="pass-area">{{ job.area }}</p>
+        <p>{{ job.text }}</p>
+      </div>
+      <div class="pass-stub">
+        <span class="pass-year">{{ job.from }}</span>
+        {% include plane.html size=22 %}
+        <span class="pass-year">{{ job.to }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
 
-    <div class="grid-3">
-      <div class="info-card">
-        <h3><a href="https://www.cs.princeton.edu/ugrad/life-outside" target="_blank" rel="noopener">Teaching Assistant</a></h3>
-        <p>Helped instruct Princeton students in COS 217 (Programming Systems), COS 340 (Discrete Mathematics),
-        and COS 226 (Algorithms + Data Structures)</p>
-      </div>
-      <div class="info-card">
-        <h3><a href="https://linkedin.com/in/{{ site.linkedin }}" target="_blank" rel="noopener">Work Experience</a></h3>
-        <p>Past gigs at Amazon, Sage Intacct, and Five Rings Capital</p>
-      </div>
-      <div class="info-card">
-        <h3><a href="https://odus.princeton.edu/living/advising" target="_blank" rel="noopener">Residential Advisor</a></h3>
-        <p>Served as an RCA (Residential College Advisor) at Princeton during senior year</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">Education</h2>
-    <div class="info-card edu-card">
-      <h3><a href="https://www.princeton.edu/" target="_blank" rel="noopener">Princeton University</a></h3>
-      <p><span class="badge">Summa Cum Laude</span> B.S.E. Computer Science, Minor in Cognitive Science</p>
-    </div>
-  </div>
-</section>
+  <section class="section" aria-labelledby="also">
+    <h2 id="also">Also on the itinerary</h2>
+    <dl class="also">
+      <div id="investing"><dt>Angel investing</dt><dd>Backing early-stage companies at the intersection of technology and high-growth markets.</dd></div>
+      <div><dt>Earlier roles</dt><dd>Past gigs at Amazon, Sage Intacct, and Five Rings Capital.</dd></div>
+      <div><dt>Education</dt><dd><a href="https://www.princeton.edu/" target="_blank" rel="noopener">Princeton University</a>, B.S.E. in Computer Science, summa cum laude, with a minor in Cognitive Science.</dd></div>
+      <div><dt>Teaching assistant</dt><dd>Helped teach Princeton students in COS 217 (Programming Systems), COS 340 (Discrete Mathematics), and COS 226 (Algorithms and Data Structures).</dd></div>
+      <div><dt>Residential advisor</dt><dd>Served as an RCA (Residential College Advisor) at Princeton during senior year.</dd></div>
+    </dl>
+  </section>
+</div>

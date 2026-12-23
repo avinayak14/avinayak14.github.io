@@ -1,30 +1,41 @@
 ---
 layout: layout
 title: Blog
+description: Trip reports from weddings, bachelor parties, and an attempt at all 50 states, plus a few essays and poems.
 ---
-
-<div class="blog-archive">
-  <div class="container">
-    <header class="page-head">
-      <p class="eyebrow">Blog</p>
-      <h1>Blog Archive</h1>
-    </header>
-
-    <div class="post-list">
-      {% for post in site.posts %}
-        {% assign words = post.content | strip_html | number_of_words %}
-        {% assign minutes = words | divided_by: 200 | plus: 1 %}
-        <article class="post-card">
-          <div class="post-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %e, %Y" }}</time>
-            <span aria-hidden="true">&middot;</span>
-            <span>{{ minutes }} min read</span>
-          </div>
-          <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-          {% assign excerpt = post.content | strip_html | normalize_whitespace | truncatewords: 32 %}
-          {% if excerpt != "" %}<p class="post-desc">{{ excerpt }}</p>{% endif %}
-        </article>
-      {% endfor %}
+{% assign trips = site.posts | where_exp: "p", "p.trip != nil" %}
+<div class="container blog">
+  <header class="page-head">
+    <h1>Every trip, and a few essays</h1>
+    <p>Weddings, bachelor parties, an attempt at all 50 states, and a lot of food.</p>
+    <div class="chips js-only" role="group" aria-label="Filter posts">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="wedding" aria-pressed="false">Weddings</button>
+      <button type="button" class="chip" data-filter="bach" aria-pressed="false">Bachelor parties</button>
+      <button type="button" class="chip" data-filter="trip" aria-pressed="false">Just because</button>
+      <button type="button" class="chip" data-filter="writing" aria-pressed="false">Essays and poems</button>
     </div>
-  </div>
+  </header>
+
+  {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="year" aria-labelledby="y{{ year.name }}">
+    <h2 id="y{{ year.name }}">{{ year.name }}</h2>
+    <ul class="entries">
+      {% for post in year.items %}
+      {% assign minutes = post.content | strip_html | number_of_words | divided_by: 200 | plus: 1 %}
+      <li data-kind="{{ post.trip.kind | default: 'writing' }}">
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+          <span class="entry-main">
+            <strong>{{ post.title }}</strong>
+            <span>{% if post.trip %}{{ post.trip.to }}, {{ post.trip.region }}{% else %}Writing{% endif %} · {{ minutes }} min</span>
+          </span>
+          {% if post.trip %}<span class="entry-remark">{{ post.trip.remark }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 </div>

@@ -1,0 +1,28 @@
+# Roles shown on the home page strip and the Work page, newest first.
+- id: consulting
+  company: AI consulting
+  area: AI enablement
+  from: "2025"
+  to: Now
+  text: Helping companies adopt AI across their products and operations, from identifying high-value use cases to putting them into production.
+- id: microsoft
+  company: Microsoft
+  url: https://www.microsoft.com/en-us/
+  area: Azure AIOps
+  from: "2022"
+  to: "2024"
+  text: "AI and machine learning for intelligent cloud operations: predictive monitoring, anomaly detection, and automated remediation, so issues on Azure get fixed before they affect customers."
+- id: meta
+  company: Meta
+  url: https://www.metacareers.com/
+  area: Application integrity
+  from: "2020"
+  to: "2022"
+  text: Machine learning and data infrastructure to detect inauthentic behavior and enforce policy across Facebook's apps.
+- id: pinterest
+  company: Pinterest
+  url: https://careers.pinterest.com/
+  area: Search quality and ranking
+  from: "2018"
+  to: "2020"
+  text: Machine learning for search ranking and relevance, improving how Pinterest surfaces the right results.

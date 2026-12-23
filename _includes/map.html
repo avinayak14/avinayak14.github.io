@@ -1,0 +1,17 @@
+<figure class="map" id="map" data-phase="day">
+  <svg viewBox="-510 -510 1020 730" role="img" aria-label="Map of the world centered on San Francisco, with a line to every place in the departures board">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-top" offset="0"/><stop class="sky-bottom" offset=".72"/></linearGradient>
+      <clipPath id="disc"><circle r="500"/></clipPath>
+    </defs>
+    <circle r="500" fill="url(#sky)"/>
+    <g class="rings" fill="none"><circle r="128.6"/><circle r="223"/><circle r="338"/><circle r="448"/></g>
+    <path class="land" d="{% include map-dots.html %}"/>
+    <g class="ring-labels"><text x="-128.6" y="-12">1,000 mi</text><text x="-223" y="-12">2,500</text><text x="-338" y="-12">5,000</text></g>
+    <g id="routes"></g>
+    <circle class="hub" r="7"/>
+    <path id="map-plane" class="map-plane" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+  </svg>
+  <a class="map-label" id="map-label" tabindex="-1" aria-hidden="true"></a>
+  <figcaption>Every line is a trip, measured from SFO.</figcaption>
+</figure>
