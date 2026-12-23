@@ -49,3 +49,10 @@
   lat: 40.71
   lon: -74.01
   remark: Half the summer here
+- date: 2026-05-18
+  from: SFO
+  to: Kona
+  region: Hawaii
+  code: KOA
+  lat: 19.64
+  lon: -155.99
